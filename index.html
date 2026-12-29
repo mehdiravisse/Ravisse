@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes séances</title>
+<meta name="claude:search" content="Carnet de séances sur téléphone pour un programme de 6 mois de musculation, grappling et souplesse. On choisit le jour et la phase, on coche ses séries et on note ses charges.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light;--bg:#eef1f4;--card:#fff;--ink:#14202e;--mute:#556476;--line:#d3dae3;--mat:#1d5fa8;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101722;--card:#19222f;--ink:#eaf0f7;--mute:#9dadc0;--line:#2c3a4c;--mat:#6fb0f5;--on:#0c1420}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101722;--card:#19222f;--ink:#eaf0f7;--mute:#9dadc0;--line:#2c3a4c;--mat:#6fb0f5;--on:#0c1420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 Barlow,system-ui,sans-serif;padding:12px 12px 90px;max-width:560px;margin-inline:auto}
+h1,h2{font-family:'Barlow Condensed',system-ui,sans-serif;margin:0}
+h1{font-size:2rem;line-height:1.05}h2{font-size:1.4rem;margin:22px 0 8px}
+button,input,select{font:inherit;color:inherit}
+.top{display:flex;gap:8px;margin:10px 0;align-items:center;flex-wrap:wrap}
+select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}
+.g{background:var(--card);border-radius:10px;margin-bottom:10px;padding:4px 12px}
+.g.ss{border-left:6px solid var(--mat)}
+.note{color:var(--mute);font-size:.9rem;margin:6px 0 2px}
+.ex{padding:10px 0}.ex+.ex{border-top:1px solid var(--line)}
+.n{font-weight:600;font-size:1.1rem}
+.r{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+input.k{width:9.5em;text-align:right;background:transparent;border:0;border-bottom:2px dashed var(--line);font-weight:600}
+.s{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.s button{width:46px;height:46px;border-radius:50%;border:2px solid var(--mat);background:none;font-weight:600}
+.s button[aria-pressed=true]{background:var(--mat);color:var(--on)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;padding:12px 0;border-radius:8px;font-weight:600}
+nav button[aria-current=true]{background:var(--mat);color:var(--on)}
+#r{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));padding:14px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:600}#r[hidden]{display:none}button.q{border:2px solid var(--mat);background:none;border-radius:8px;padding:8px 16px;margin:6px 0}button.q[aria-pressed=true]{background:var(--mat);color:var(--on)}nav button{font-size:14px}body{padding-bottom:160px}</style></head><body>
+<h1 id="t"></h1>
+<p class="note" id="w"></p><div class="top"><select id="p" aria-label="Phase"><option value="auto">Phase automatique</option><option value="1">Phase 1, semaines 1 à 8</option><option value="2">Phase 2, semaines 9 à 18</option><option value="3">Phase 3, semaines 19 à 26</option></select>
+<label><input type="checkbox" id="l"> Semaine allégée</label></div>
+<main id="m"></main><button id="r" hidden></button><nav id="v"></nav>
+<script>
+const $=i=>document.getElementById(i);
+// exercice : [nom, séries, reps, charge]
+const E=(n,s,r,c='')=>[n,s,r,c],S=(rest,...x)=>({rest,x}),O=(...x)=>({x});
+const heavy='Enchaîne A1 et A2, puis 2 à 3 min de repos',light='Enchaîne les deux, puis 60 à 90 s de repos';
+const D=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+function plan(d,p){
+const two=p==2,main=(n,c1,c2,r=5)=>E(n,two?5:4,two?3:r,two?c2:c1);
+if(p==3){return [[],
+ [{note:'Circuit : 5 rounds. 2 min de travail, 20 s de pause, 2 min de travail, 1 min de repos. Alterne 25 s soutenues et 5 s à fond.'},O(E('Rounds : rameur, puis swings et marche du fermier',5,'1 round'))],
+ [O(E('Cardio tranquille',1,'40 min'))],
+ [O(E('Sauts',4,3)),O(E('Front squat',3,3)),O(E('Dips',3,8)),S(light,E('Cou',2,15),E('Suspension serviette',2,'tenir'))],
+ [],
+ [O(E('Squat',3,4)),S(heavy,E('A1 Développé couché',3,4),E('A2 Rowing buste appuyé',3,8)),O(E('Planche Copenhague',3,'20 s / côté'))],
+ [O(E('Soulevé de terre',3,3)),S(heavy,E('A1 Tractions lestées',3,4),E('A2 Développé militaire',3,6))]][d]}
+return [[],
+[S(heavy,E('A1 Développé couché léger',3,8,'75 kg'),E('A2 Tractions serviette',3,'1-2 en réserve')),S(light,E('B1 Développé militaire',3,'6-8'),E('B2 Roue abdominale',3,'8-12')),S(light,E('C1 Élévations latérales',3,15),E('C2 Curl marteau',3,10)),O(E('Marche du fermier',4,'30 m'))],
+[O(E('Vélo ou rameur, tu peux parler',1,'35-40 min'),two?E('Intervalles soutenus, 2 min de repos',5,'3 min'):E('Rameur : 1 min vite, 1 min lent',6,'2 min')),S(light,E('A1 Cou : flexion, extension, côtés',3,15,'5 kg'),E('A2 Suspension serviette',3,'garde de la marge'))],
+[O(E('Sauts en longueur sans élan',4,3)),O(E('Front squat',3,5,'90 kg')),S(light,E('A1 Soulevé de terre roumain',3,8,'100 kg'),E('A2 Cou',3,15,'5 kg')),S(light,E('B1 Leg curl',3,'8-10'),E('B2 Squat cosaque',3,'6 / côté'))],
+[],
+[O(E('Sauts sur box',4,3)),O(main('Squat','140 kg','150 kg')),S(heavy,main('A1 Développé couché','90 kg','97,5 kg'),E('A2 Rowing buste appuyé',4,8)),S(light,E('B1 Squat bulgare',3,'8 / jambe'),E('B2 Face pull',3,15)),S(light,E('C1 Dips',3,8),E('C2 Planche Copenhague',3,'20 s / côté'))],
+[O(E('Kettlebell swing',3,8)),O(main('Soulevé de terre','155 kg','170 kg',4)),S(heavy,main('A1 Tractions lestées','+20 kg','+27,5 kg'),E('A2 Développé incliné haltères',4,8)),S(light,E('B1 Hip thrust',3,8),E('B2 Pallof press',3,'12 / côté'))]][d]}
+const stretch=['Vélo ou marche, 5 min','Grenouille, 2 × 60 s','Grand écart facial : 3 cycles (pousse 5 s, relâche, descends, tiens 30 s)','Fente basse, fessier serré, 2 × 60 s par côté','Demi grand écart, 2 × 60 s par côté','Grand écart avant avec appuis, 2 cycles par côté','Levers de jambe devant et côté, 2 × 8','Good morning assis jambes écartées, 3 × 8'];
+const floor=['Cercles de hanche, 5 par sens','Transitions 90/90, 2 × 8','Rotations du haut du dos, 2 × 8','Passages d’épaules, 2 × 10','Roulades avant et arrière, 2 × 5 (jamais sur la nuque)','Chutes arrière et latérales, 2 × 5','Crevettes, 2 × 10','Pont avec rotation sur l’épaule, 2 × 8','Relevé technique, 2 × 5','Pont arrière au sol, 3 × 20 s','Granby dès le 3e mois, 2 × 5'];
+const eve=[floor,stretch,floor,stretch,null,stretch,null];
+const titles=['Repos le matin','Haut du corps','Cardio, cou, grip','Jambes et puissance','Repos','Squat et couché','Soulevé et tractions'],t3=['Repos le matin','Circuit JJB','Cardio tranquille','Sauts, front squat, dips','Repos','Squat et couché','Soulevé et tractions'];
+const KEY='seances';let db={start:'2027-01-04',phase:'auto',chk:{},hist:{},load:{},mes:[]};
+try{Object.assign(db,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('Enregistrement impossible sur ce navigateur')}};
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=iso(new Date()),fr=s=>new Date(s+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+let day=(new Date().getDay()+6)%7,light_=null,end=0,timer;
+const week=()=>Math.floor((new Date(today+'T12:00')-new Date(db.start+'T12:00'))/6048e5)+1;
+const phase=()=>db.phase!='auto'?+db.phase:week()<=8?1:week()<=18?2:3;
+const isLight=()=>light_??[6,12,18,24].includes(week());
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function btn(t,fn,cls){const b=el('button',cls,t);b.onclick=fn;return b}
+function rest(s){clearInterval(timer);end=Date.now()+s*1000;const t=$('r');t.hidden=false;const tick=()=>{const l=Math.ceil((end-Date.now())/1000);if(l<=0){clearInterval(timer);t.textContent='Repos terminé, go !';if(navigator.vibrate)navigator.vibrate([300,100,300])}else t.textContent='Repos '+Math.floor(l/60)+':'+String(l%60).padStart(2,'0')+'  (toucher pour arrêter)'};tick();timer=setInterval(tick,250)}
+function exo(box,g,[n,s,r,c],p){
+const name=n.replace(/^[A-C][12] /,''),main=/^(Squat|Développé couché|Soulevé de terre|Tractions lestées)$/.test(name);
+if(p==2&&!main&&day!=2&&!name.startsWith('Sauts'))s=Math.min(s,3);
+const light=isLight();if(light)s=Math.ceil(s/2);
+const key=name+'|'+r,h=db.hist[key]||[],last=h.filter(e=>e.d<today&&!e.l).pop();
+let val=c,hint='';
+if(last){val=last.c;hint='Dernière : '+(last.c||'sans charge')+' ('+fr(last.d)+')';
+const m=String(last.c).match(/\d+([.,]\d+)?/);
+if(last.ok&&!light){if(main&&m){const inc=/Squat|Soulevé/.test(name)?2.5:1.25;val=last.c.replace(m[0],String(+m[0].replace(',','.')+inc).replace('.',','));hint+=' · +'+String(inc).replace('.',',')+' kg proposé'}else hint+=' · ajoute une répétition ou un peu de charge'}}
+const x=el('div','ex');x.append(el('div','n',n));const row=el('div','r');row.append(el('span','',s+' × '+r));
+const i=el('input','k');i.value=db.load[today+key]??val;i.placeholder='ma charge';i.setAttribute('aria-label','Charge '+n);
+i.onchange=()=>{db.load[today+key]=i.value;const e=(db.hist[key]||[]).find(e=>e.d==today);if(e)e.c=i.value;save()};row.append(i);x.append(row);if(hint)x.append(el('div','note',hint));
+const w=el('div','s'),ids=[];for(let j=1;j<=s;j++){const id=today+day+key+j;ids.push(id);const b=btn(j,()=>{db.chk[id]=!db.chk[id];save();if(db.chk[id]){const a=n.match(/^[A-C]([12]) /);if(!a)rest(/^(Squat|Soulevé de terre)$/.test(name)?240:90);else if(a[1]=='2')rest(g.rest==heavy?150:75)}render()});b.setAttribute('aria-pressed',!!db.chk[id]);w.append(b)}x.append(w);
+if(ids.every(id=>db.chk[id])){const q=el('div','r'),done=h.find(e=>e.d==today);q.append(el('span','note','2 reps en réserve ?'));
+for(const [t,ok] of [['Oui',true],['Non',false]]){const b=btn(t,()=>{db.hist[key]=[...h.filter(e=>e.d!=today),{d:today,c:i.value,ok,l:light}];save();render()},'q');b.setAttribute('aria-pressed',done?.ok===ok);q.append(b)}x.append(q)}
+box.append(x)}
+function suivi(m){
+const names=['Facial','Gauche devant','Droite devant'],cols=['#1d5fa8','#d9822b','#3a9d5d'];
+m.append(el('p','note','Distance entrejambe-sol en cm, une fois par mois, après échauffement.'));
+const box=el('section','g'),ins=names.map(n=>{const l=el('label','r');l.append(el('span','',n));const i=el('input','k');i.inputMode='decimal';l.append(i);box.append(l);return i});
+box.append(btn('Enregistrer la mesure',()=>{const v=ins.map(i=>parseFloat(i.value.replace(',','.')));if(v.every(isNaN))return;db.mes=[...db.mes.filter(e=>e.d!=today),{d:today,v:v.map(n=>isNaN(n)?null:n)}];save();render()},'q'));m.append(box);
+if(db.mes.length){const max=Math.max(1,...db.mes.flatMap(e=>e.v.map(Number))),N=db.mes.length,X=i=>N>1?10+i*300/(N-1):160,Y=v=>140-v/max*125;
+let s='<svg viewBox="0 0 320 150" width="100%" role="img" aria-label="Courbe du grand écart">';
+cols.forEach((c,k)=>{const pts=db.mes.map((e,i)=>e.v[k]==null?null:[X(i),Y(e.v[k])]).filter(Boolean);s+='<polyline fill="none" stroke="'+c+'" stroke-width="3" points="'+pts.join(' ')+'"/>';pts.forEach(q=>s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="4" fill="'+c+'"/>')});
+const g=el('section','g');g.innerHTML=s+'</svg>';names.forEach((n,k)=>{const l=el('span','note','● '+n+'  ');l.style.color=cols[k];g.append(l)});
+db.mes.slice().reverse().forEach(e=>g.append(el('p','',fr(e.d)+' : '+e.v.map(v=>v??'-').join(' / ')+' cm')));m.append(g)}
+m.append(el('h2','','Réglages et sauvegarde'));const o=el('section','g');
+const d=el('input');d.type='date';d.value=db.start;d.onchange=()=>{if(d.value){db.start=d.value;save();render()}};const l=el('label','r');l.append(el('span','','Date de départ'),d);o.append(l);
+o.append(btn('Sauvegarder mes données',()=>{const f=new File([JSON.stringify(db)],'sauvegarde-seances-'+today+'.json',{type:'application/json'});if(navigator.canShare?.({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else{const a=el('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}},'q'));
+const f=el('input');f.type='file';f.accept='.json';f.onchange=async()=>{try{const j=JSON.parse(await f.files[0].text());if(!j.hist||!j.chk)throw 0;if(confirm('Remplacer les données actuelles ?')){db=j;save();render()}}catch(e){alert('Fichier non reconnu')}};o.append(el('p','note','Restaurer une sauvegarde :'),f);m.append(o)}
+function render(){
+const p=phase(),m=$('m'),w=week();m.textContent='';$('p').value=db.phase;$('l').checked=isLight();
+[...$('v').children].forEach((b,i)=>b.setAttribute('aria-current',i==day));
+if(day==7){$('t').textContent='Suivi';$('w').textContent='';suivi(m);return}
+$('t').textContent=D[day]+' : '+(p==3?t3:titles)[day];
+$('w').textContent=(w<1?'Départ le '+fr(db.start):w>26?'Programme de 26 semaines terminé':'Semaine '+w)+' · phase '+p+(isLight()?' · allégée':'');
+const pl=plan(day,p);pl.forEach(g=>{if(g.note){m.append(el('p','note',g.note));return}const box=el('section','g'+(g.rest?' ss':''));if(g.rest)box.append(el('p','note',g.rest));g.x.forEach(e=>exo(box,g,e,p));m.append(box)});
+if(!pl.length)m.append(el('p','','Pas de séance de muscu ce jour.'));
+if(eve[day]){m.append(el('h2','',eve[day]==floor?'Ce soir : sol et mobilité, 20 min':'Ce soir : souplesse, 25 min'));const box=el('section','g');eve[day].forEach((n,j)=>{const x=el('label','ex');x.style.cssText='display:flex;gap:10px';const c=el('input');c.type='checkbox';const k=today+'e'+day+j;c.checked=!!db.chk[k];c.onchange=()=>{db.chk[k]=c.checked;save()};x.append(c,el('span','',n));box.append(x)});m.append(box)}}
+[...D.map(d=>d.slice(0,3)),'Suivi'].forEach((d,i)=>$('v').append(btn(d,()=>{day=i;render();scrollTo(0,0)})));
+$('p').onchange=()=>{db.phase=$('p').value;save();render()};$('l').onchange=()=>{light_=$('l').checked;render()};
+$('r').onclick=()=>{clearInterval(timer);$('r').hidden=true};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+render();
+</script></body></html>
